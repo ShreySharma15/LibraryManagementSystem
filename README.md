@@ -1,4 +1,15 @@
-# Library Management System (Java + MySQL)
+![Library Management System original project banner](docs/assets/banner.svg)
+
+# Library Management System
+
+A Java/JDBC console exercise for adding, listing, issuing and returning library books.
+
+![Java](docs/assets/badges/java.svg) ![MySQL](docs/assets/badges/mysql.svg)
+
+![Library Management System source-based architecture](docs/assets/architecture.svg)
+
+*Diagram reflects the current source, not proposed production infrastructure.*
+
 
 A console JDBC exercise for adding, listing, issuing and returning books.
 Each row in `books` represents one lendable copy; availability is a boolean.
@@ -64,3 +75,11 @@ own local environment manager. Keep local settings out of Git.
 The menu accepts choices 1–5; choose 5 to exit. Issuing/returning uses multiple
 SQL statements without an explicit transaction. This educational application
 does not claim safe concurrent circulation or production readiness.
+
+
+Java source/configuration externalization from Phase 2 is preserved. No database schema, rules or credentials were changed or tested for this documentation work.
+
+
+## Attribution and verification
+
+Application source, dependencies, existing assets and licensing are preserved. No new build, model training, dependency installation or provider/database test is claimed by this documentation refresh. [Technology icon notices](docs/assets/badges/THIRD_PARTY_NOTICES.md). No project software licence was added.

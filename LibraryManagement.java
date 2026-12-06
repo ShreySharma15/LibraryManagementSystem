@@ -3,12 +3,19 @@ import java.util.Scanner;
 
 public class LibraryManagement {
 
-    // Database connection details
-    static final String DB_URL = "jdbc:mysql://localhost:3306/librarydb";
-    static final String USER = "Shrey";  // username
-    static final String PASS = "R@nd0mMain$"; //MySQL password
+    // Read process environment; .env.example is documentation, not an auto-loaded file.
+    static final String DB_URL = System.getenv().getOrDefault(
+            "LIBRARY_DB_URL", "jdbc:mysql://localhost:3306/librarydb");
+    static final String USER = System.getenv("LIBRARY_DB_USER");
+    static final String PASS = System.getenv("LIBRARY_DB_PASSWORD");
 
     public static void main(String[] args) {
+        if (USER == null || USER.trim().isEmpty() || PASS == null || PASS.isEmpty()) {
+            System.err.println("Set LIBRARY_DB_USER and LIBRARY_DB_PASSWORD in the process environment. "
+                    + "See README.md and .env.example for local setup.");
+            System.exit(1);
+            return;
+        }
         Scanner sc = new Scanner(System.in);
         int choice;
 
